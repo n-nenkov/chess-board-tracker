@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="510" viewBox="0 0 1000 510" role="img" aria-labelledby="heading">
+  <title id="heading">Първият ход. Измерена промяна в цветовете на полетата над прага 14.</title>
+  <defs>
+    <pattern id="paper" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="translate(6 14)">
+      <path d="M0 20V0H20" fill="none" stroke="#bbd0cf" stroke-width="1"/>
+    </pattern>
+    <pattern id="board" width="80" height="80" patternUnits="userSpaceOnUse" patternTransform="translate(86 114)">
+      <path fill="#bdd2c5" d="M0 40h40v40H0zM40 0h40v40H40z"/>
+      <path stroke="#628c80" fill="none" d="M0 0H80V80H0ZM0 40H80M40 0V80"/>
+    </pattern>
+  </defs>
+  <rect width="1000" height="510" fill="#fcf7e9"/>
+  <rect width="1000" height="510" fill="url(#paper)"/>
+  <path d="M33 0V510M38 0V510" stroke="#dd9c8b"/>
+  <g font-family="Georgia, DejaVu Serif, serif" fill="#123d34">
+    <text x="66" y="66" font-size="36" font-style="italic">Къде се промени цветът?</text>
+    <text x="945" y="62" text-anchor="end" font-size="24">кадри 00 → 01</text>
+    <path d="M66 81Q216 76 510 82" fill="none" stroke="#b78543" stroke-width="3"/>
+    <rect x="86" y="114" width="320" height="320" fill="url(#board)" stroke="#123d34" stroke-width="2"/>
+    <g font-size="23" text-anchor="middle">
+      <text x="106" y="465">a</text><text x="64" y="141">8</text>
+      <text x="146" y="465">b</text><text x="64" y="181">7</text>
+      <text x="186" y="465">c</text><text x="64" y="221">6</text>
+      <text x="226" y="465">d</text><text x="64" y="261">5</text>
+      <text x="266" y="465">e</text><text x="64" y="301">4</text>
+      <text x="306" y="465">f</text><text x="64" y="341">3</text>
+      <text x="346" y="465">g</text><text x="64" y="381">2</text>
+      <text x="386" y="465">h</text><text x="64" y="421">1</text>
+    </g>
+    <!-- Кръгчетата показват четирите полета над прага. -->
+    <circle cx="266" cy="374" r="14" fill="#166249" stroke="#fff9df" stroke-width="2"/>
+    <circle cx="266" cy="294" r="14" fill="#166249" stroke="#fff9df" stroke-width="2"/>
+    <circle cx="306" cy="414" r="14" fill="#a74032" stroke="#fff9df" stroke-width="2"/>
+    <circle cx="346" cy="414" r="14" fill="#a74032" stroke="#fff9df" stroke-width="2"/>
+    <path d="M266 358V312m-7 9 7-9 7 9" fill="none" stroke="#166249" stroke-width="4" stroke-linecap="round"/>
+    <!-- Десет единици по хоризонтала означават една единица промяна. -->
+    <g font-size="30">
+      <text x="492" y="171">e2</text>
+      <rect x="550" y="145" height="31" width="292.08" fill="#166249" rx="4"/>
+      <text x="858" y="171">29,2</text>
+      <text x="492" y="242">e4</text>
+      <rect x="550" y="216" height="31" width="253.33" fill="#166249" rx="4"/>
+      <text x="819" y="242">25,3</text>
+      <text x="492" y="313">f1</text>
+      <rect x="550" y="287" height="31" width="193.67" fill="#a74032" rx="4"/>
+      <text x="760" y="313">19,4</text>
+      <text x="492" y="384">g1</text>
+      <rect x="550" y="358" height="31" width="151.75" fill="#a74032" rx="4"/>
+      <text x="718" y="384">15,2</text>
+    </g>
+    <path d="M690 119V411" stroke="#e0ab59" stroke-width="4" stroke-dasharray="6 5"/>
+    <text x="690" y="448" font-size="27" text-anchor="middle" fill="#794d22">праг 14</text>
+  </g>
+</svg>

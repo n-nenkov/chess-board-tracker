@@ -12,6 +12,7 @@
 | [perspective.webp](perspective.webp) | Гледната точка на играча в [обяснението на алгоритъма](../README.md) |
 | [workbench.webp](workbench.webp) | Работното бюро в [ръководството за собствен APK](../BUILD.md) |
 | [download.svg](download.svg) | Бутонът за изтегляне. Адресът е в основния README. |
+| [measurements.svg](measurements.svg) | Листът на квадратчета в [разходката из кода](../../src/README.md). Стойностите са от [двата JPEG кадъра](../frames/README.md), измерени с `differences` от [scan.ts](../../src/vision/scan.ts). |
 | [opera.svg](opera.svg) | Картичката с [коледната задача](../../README.md#vacation). За печат я отвори в браузър и избери вертикална страница. |
 
 ## Как е нарисувана картичката
