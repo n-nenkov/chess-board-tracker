@@ -23,8 +23,8 @@ jobs:
       - name: Подготви приложението
         run: |
           npm ci --no-fund --no-audit
-          npx tsc --noEmit
-          npx expo prebuild -p android --no-install
+          npm run build
+
       - name: Създай APK за телефон
         working-directory: android
         run: |
@@ -36,3 +36,4 @@ jobs:
           path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 7
+

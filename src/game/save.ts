@@ -1,27 +1,52 @@
 import { Chess } from 'chess.js';
 import { File, Paths } from 'expo-file-system';
 import { Alert } from 'react-native';
+import { record } from './pgn';
 
-const file = new File(Paths.document, 'game.pgn');
+// Всяка партия има собствен файл с часа на започване в името.
+function file(started: number) {
+  return new File(Paths.document, 'chess-' + started + '.pgn');
+}
 
-export function loadGame() {
-  const game = new Chess();
+export function savedGames() {
   try {
-    if (file.exists) game.loadPgn(file.textSync());
-    return game;
+    return Paths.document.list().filter(f => /^chess-\d+\.pgn$/.test(f.name))
+      .map(f => Number(f.name.slice(6, -4))).sort((a,b) => b-a);
   } catch {
-    Alert.alert('Запазената партия не се отваря.');
-    return new Chess();
+    Alert.alert('Архивът не се отваря.');
+    return [];
   }
 }
 
-// Записваме ходовете, без да пазим снимки.
-export function saveGame(game: Chess) {
-  const win = game.turn() === 'w' ? '0-1' : '1-0';
-  game.setHeader('Result', game.isCheckmate() ? win : game.isDraw() ? '1/2-1/2' : '*');
+export function loadGame(started: number) {
+  const game = new Chess();
+  game.loadPgn(file(started).textSync());
+  return { game, started };
+}
+
+export function newGame() {
+  return { game: new Chess(), started: Date.now() };
+}
+
+export function latestGame() {
+  const last = savedGames()[0];
+  if (!last) return newGame();
+  try { return loadGame(last); }
+  catch {
+    Alert.alert('Последната партия не се отваря. Файлът е запазен.');
+    return newGame();
+  }
+}
+
+export function saveGame(game: Chess, started: number) {
   try {
-    file.write(game.pgn());
+    // Завършваме новия запис, преди да заменим предишния.
+    const temp = new File(Paths.document, 'current.tmp');
+    temp.writeSync(record(game, started));
+    temp.moveSync(file(started), { overwrite: true });
+    return true;
   } catch {
-    Alert.alert('Не успях да запазя партията. Копирай ходовете от менюто.');
+    Alert.alert('Записът не успя. Копирай партията, преди да затвориш приложението.');
+    return false;
   }
 }

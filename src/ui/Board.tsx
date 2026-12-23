@@ -2,15 +2,15 @@ import React, { useState } from 'react';
 import { View, Pressable, Text, useWindowDimensions } from 'react-native';
 import type { Chess, Move, Square } from 'chess.js';
 import { Button, s } from './common';
-import { describe } from '../game/coach';
+import { describe } from '../game/describe';
 
 const symbols = {
   w: { p: '♙', r: '♖', n: '♘', b: '♗', q: '♕', k: '♔' },
   b: { p: '♟', r: '♜', n: '♞', b: '♝', q: '♛', k: '♚' },
 };
 
-export function Board({ game, hint, play, disabled }: {
-  game: Chess; hint?: Move; play: (move: Move) => void; disabled: boolean;
+export function Board({ game, play, disabled }: {
+  game: Chess; play: (move: Move) => void; disabled: boolean;
 }) {
   const [from, select] = useState<Square>();
   const [choices, setChoices] = useState<Move[]>([]);
@@ -29,8 +29,8 @@ export function Board({ game, hint, play, disabled }: {
         <View key={y} style={{ flexDirection: 'row' }}>
           {row.map((piece, x) => {
             const square = ('abcdefgh'[x] + (8-y)) as Square;
-            const source = from || hint?.from;
-            const target = from ? moves.some(m => m.to === square) : hint?.to === square;
+            const source = from;
+            const target = moves.some(m => m.to === square);
             const color = square === source ? '#ffbf52' : target ? '#ffdf90' :
               (x+y)%2 ? '#80aa99' : '#f1e5c7';
             return <Pressable key={square} onPress={() => tap(square)} disabled={disabled}
@@ -53,3 +53,4 @@ export function Board({ game, hint, play, disabled }: {
     </View>}
   </>;
 }
+

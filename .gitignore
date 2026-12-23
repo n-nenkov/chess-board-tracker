@@ -11,3 +11,4 @@ ios/
 # Оригиналите от разговора остават на компютъра.
 *_GitHub-Copilot.md
 chess-board-tracker-expo-react-native.tsx
+tests/frames/

@@ -5,7 +5,7 @@ import type { Chess, Move } from 'chess.js';
 import { photograph } from '../vision/camera';
 import { scan, type Scan } from '../vision/scan';
 import { initialCorners, type Corners, valid } from '../vision/grid';
-import { describe } from '../game/coach';
+import { describe } from '../game/describe';
 import { detect } from '../game/detect';
 import { Button, s } from './common';
 import { Grid } from './Grid';
@@ -85,3 +85,4 @@ export function Capture({ game, previous, cancel, accept }: Props) {
     <Button secondary label="Назад към дъската" onPress={cancel} />
   </ScrollView>;
 }
+
