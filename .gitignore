@@ -1,0 +1,13 @@
+node_modules/
+.expo/
+dist/
+android/
+ios/
+.env*
+*.jks
+*.keystore
+*.apk
+*.log
+# Оригиналите от разговора остават на компютъра.
+*_GitHub-Copilot.md
+chess-board-tracker-expo-react-native.tsx
