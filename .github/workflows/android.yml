@@ -20,17 +20,9 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
-      - name: Провери ходовете преди подготовката на Android
-        run: |
-          npm ci --no-fund --no-audit
-          npm run check
-          npx expo prebuild -p android --no-install
-
-      - name: Създай APK за телефон
-        working-directory: android
-        run: |
-          chmod +x gradlew
-          ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a,armeabi-v7a --max-workers=3 --no-daemon
+      - run: npm ci --no-fund --no-audit
+      - name: Провери ходовете и създай APK
+        run: npm run build
       - uses: actions/upload-artifact@v4
         with:
           name: chess-android

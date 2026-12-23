@@ -9,8 +9,7 @@
     "export": "expo export -p android --max-workers 2",
     "test": "tsx tests/game.ts",
     "preexport": "npm run check",
-    "prebuild": "npm run check",
-    "build": "expo prebuild -p android --no-install"
+    "build": "npm run check && expo prebuild -p android --no-install && node apk.mjs"
   },
   "dependencies": {
     "base64-js": "1.5.1",

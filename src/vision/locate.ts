@@ -25,11 +25,11 @@ function seed(points: Point[], width: number, height: number) {
   for (const center of centers) {
     const neighbors = points.map(p => ({x:p.x-center.x, y:p.y-center.y}))
       .map(p => ({...p, length:Math.hypot(p.x,p.y)}))
-      .filter(p => p.length > 17 && p.length < width/5)
+      .filter(p => p.length > 14 && p.length < width/5)
       .sort((a,b) => a.length-b.length).slice(0,7);
     for (const a of neighbors) for (const b of neighbors) {
       const det = a.x*b.y - b.x*a.y;
-      if (det < 0.8*a.length*b.length || Math.max(a.length/b.length,b.length/a.length) > 1.8) continue;
+      if (det < 0.73*a.length*b.length || Math.max(a.length/b.length,b.length/a.length) > 2.2) continue;
       const matches = align(points, p => {
         const x = p.x-center.x, y = p.y-center.y;
         return {x:(x*b.y-y*b.x)/det, y:(y*a.x-x*a.y)/det};
@@ -42,17 +42,21 @@ function seed(points: Point[], width: number, height: number) {
 }
 
 export function locate(photo: Photo): Corners | undefined {
-  const points = crossings(photo);
+  // При силен наклон малките пресечни точки в далечината се виждат по-добре с по-малък радиус.
   let most = 0;
   let answer: Corners | undefined;
-  for (const option of seed(points, photo.width, photo.height)) {
-    const local = option.matches.filter(m => Math.max(Math.abs(m.grid.x),Math.abs(m.grid.y))<=2);
-    const result = refine(points, local, photo);
-    if (result && result.count > most) {
-      most = result.count;
-      answer = result.corners;
-      if (most >= 44) break;
+  for (const radius of [7,5,6]) {
+    const points = crossings(photo, radius);
+    for (const option of seed(points, photo.width, photo.height)) {
+      const local = option.matches.filter(m => Math.max(Math.abs(m.grid.x),Math.abs(m.grid.y))<=2);
+      const result = refine(points, local, photo);
+      if (result && result.count > most) {
+        most = result.count;
+        answer = result.corners;
+        if (most >= 44) break;
+      }
     }
+    if (most >= 39) break;
   }
   return answer;
 }
