@@ -4,6 +4,7 @@ import { CameraView, useCameraPermissions } from 'expo-camera';
 import type { Chess, Move } from 'chess.js';
 import { photograph } from '../vision/camera';
 import { scan, type Scan } from '../vision/scan';
+import { findBoard } from '../vision/orient';
 import { initialCorners, type Corners, valid } from '../vision/grid';
 import { describe } from '../game/describe';
 import { detect } from '../game/detect';
@@ -23,6 +24,7 @@ export function Capture({ game, previous, cancel, accept }: Props) {
   const [busy, setBusy] = useState(false);
   const [photo, setPhoto] = useState<Awaited<ReturnType<typeof photograph>>>();
   const [corners, setCorners] = useState(previous?.corners ?? initialCorners);
+  const [found, setFound] = useState(false);
   const [result, setResult] = useState<ReturnType<typeof detect>>();
   const { width, height } = useWindowDimensions();
 
@@ -30,7 +32,11 @@ export function Capture({ game, previous, cancel, accept }: Props) {
     if (!camera.current || !ready || busy) return;
     setBusy(true);
     try {
-      setPhoto(await photograph(camera.current));
+      const image = await photograph(camera.current);
+      const grid = findBoard(image, previous?.colors);
+      setFound(!!grid);
+      if (grid) setCorners(grid);
+      setPhoto(image);
       setReady(false);
     } catch (e) {
       Alert.alert('Опитай да снимаш пак', String(e));
@@ -70,7 +76,7 @@ export function Capture({ game, previous, cancel, accept }: Props) {
   }
 
   return <ScrollView contentContainerStyle={s.body}>
-    <Text style={s.note}>Премести кръгчетата до ъглите на полетата. a1 е при белия топ от страната на дамата.</Text>
+    <Text style={s.note}>{found ? 'Провери решетката.' : 'Намести кръгчетата върху ъглите на полетата.'} a1 е в долния ляв ъгъл откъм играча, който започва.</Text>
     <Grid uri={photo.uri} width={shown} height={shown/ratio} corners={corners} change={change} />
     {result && <View style={s.hint}>
       <Text style={s.note}>{result.message}</Text>
@@ -85,4 +91,3 @@ export function Capture({ game, previous, cancel, accept }: Props) {
     <Button secondary label="Назад към дъската" onPress={cancel} />
   </ScrollView>;
 }
-

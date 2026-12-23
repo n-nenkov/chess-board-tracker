@@ -20,10 +20,11 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
-      - name: Подготви приложението
+      - name: Провери ходовете преди подготовката на Android
         run: |
           npm ci --no-fund --no-audit
-          npm run build
+          npm run check
+          npx expo prebuild -p android --no-install
 
       - name: Създай APK за телефон
         working-directory: android
@@ -36,4 +37,3 @@ jobs:
           path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 7
-

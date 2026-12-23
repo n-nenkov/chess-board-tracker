@@ -25,7 +25,12 @@ export function scan(photo: Photo, corners: Corners): Scan {
         colors.push(...rgb);
       }
     }
-    return colors;
+    // Средата на основата се променя по-малко от върха при смяна на гледната точка.
+    return [0,1,2].map(channel => {
+      const samples = colors.filter((_,i) => i%3 === channel);
+      const middle = samples.filter((_,i) => Math.abs(i%5-2)+Math.abs(Math.floor(i/5)-2)<=2);
+      return median(middle)*0.7 + median(samples)*0.3;
+    });
   });
 }
 
@@ -41,7 +46,6 @@ export function differences(before: Scan, after: Scan) {
     cell.reduce((sum, d) => sum + Math.abs(d - light), 0) / cell.length);
   const noise = median([...changes]);
   const spread = median(changes.map(d => Math.abs(d-noise)));
-  const threshold = Math.max(10, noise + 6, noise + 3*spread);
+  const threshold = Math.max(14, noise + 8, noise + 3*spread);
   return { changes, threshold, noise };
 }
-

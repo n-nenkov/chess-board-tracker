@@ -1,6 +1,5 @@
 import type { Move } from 'chess.js';
 
-
 const names = { p: 'Пешка', n: 'Кон', b: 'Офицер', r: 'Топ', q: 'Дама', k: 'Цар' };
 
 export function describe(move: Move) {

@@ -53,4 +53,3 @@ export function Board({ game, play, disabled }: {
     </View>}
   </>;
 }
-
