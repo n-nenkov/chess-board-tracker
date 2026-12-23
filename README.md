@@ -15,9 +15,10 @@
 </p>
 
 <p align="center">
+  <a href="#vacation">Коледна задача</a> &nbsp; · &nbsp;
   <a href="docs/README.md">Как работи</a> &nbsp; · &nbsp;
   <a href="docs/BUILD.md">Създайте свой APK</a> &nbsp; · &nbsp;
-  <a href="https://github.com/n-nenkov/chess-board-tracker/releases/latest">Всички файлове</a>
+  <a href="src/README.md">Разходка из кода</a>
 </p>
 
 ## От първия ход до семейния архив
@@ -58,6 +59,50 @@
 | Качва ли автоматично в Chess.com? | Не. [Публичният интерфейс](https://support.chess.com/en/articles/9650547-what-is-the-pubapi-and-how-do-i-use-it) позволява само четене. Последната стъпка е [запис в колекция](https://support.chess.com/en/articles/13557248-how-do-i-use-game-collections). |
 
 [Вижте резултатите от проверките](docs/README.md) и какво остава да се изпита на телефон.
+
+<a id="vacation"></a>
+
+## За зимната ваканция &nbsp; ✦ &nbsp; Мат в два хода
+
+Помните ли последния учебен ден преди ваканцията? Вече сте прибрали учебниците, а на дъската учителят оставя една задача „за който иска“. Вадите пак тетрадката.
+
+Тази е от [партията на Пол Морфи в Парижката опера](https://classicchess.com/annotated/j-lowenthal-morphys-games-of-chess-1860/morphy-paul-vs-duke-of-brunswick-count-18581102/). **Белите са на ход.** Подредете фигурите, вземете молив и запишете първия ход на белите, отговора на черните и мата, преди да преместите първата фигура.
+
+<p align="center">
+  <a href="docs/art/opera.svg"><img src="docs/art/opera.svg" width="460" alt="Позицията след 15...Nxd7 в партията на Морфи от 1858 г. Белите дават мат в два хода."></a><br>
+  <sub>Париж &nbsp; · &nbsp; След 15...Nxd7 &nbsp; · &nbsp; <a href="https://raw.githubusercontent.com/n-nenkov/chess-board-tracker/main/docs/art/opera.svg">Картичка за печат</a></sub>
+</p>
+
+<details>
+<summary>Подреди фигурите по описание</summary>
+
+**Бели** — цар c1, дама b3, топ d1, офицер g5 и пешки a2, b2, c2, e4, f2, g2, h2.
+
+**Черни** — цар e8, дама e6, топ h8, офицер f8, кон d7 и пешки a7, e5, f7, g7, h7.
+
+</details>
+
+<details>
+<summary>Една подсказка</summary>
+
+Белият топ би искал да стигне до d8. Кой му пречи? Как да накарате тази фигура да се отмести точно сега?
+
+</details>
+
+<details>
+<summary><strong>Разгънете решението</strong></summary>
+
+**16. Qb8+** &nbsp; Дамата тръгва от b3 и дава шах от b8. Белите я оставят да бъде взета.
+
+**16... Nxb8** &nbsp; Единственият отговор е конят да вземе дамата. Погледнете отново вертикалата d. Пътят е свободен.
+
+**17. Rd8#** &nbsp; Топът стига от d1 до d8. Черният цар не може да го вземе, защото белият офицер на g5 пази d8. Мат.
+
+А сега върнете коня на d7 и дамата на b3. Дайте на другия играч да открие идеята.
+
+</details>
+
+[Цялата партия в PGN](tests/opera.pgn) &nbsp; · &nbsp; [Как програмата проверява отговора](tests/README.md) &nbsp; · &nbsp; [Още задачи в кода](src/README.md)
 
 ---
 

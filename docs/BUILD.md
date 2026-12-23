@@ -60,9 +60,11 @@ npm.cmd ci
 npm.cmd run build
 ```
 
-Първата команда изтегля библиотеките. Втората проверява кода и [четирите серии кадри](README.md). Ако тестовете минат, Expo подготвя Android проекта, а Gradle създава APK.
+Първата команда изтегля библиотеките. Втората проверява кода и [четирите серии кадри](../tests/README.md). Ако тестовете минат, Expo подготвя Android проекта, а Gradle създава APK.
 
-Когато видите **BUILD SUCCESSFUL**, отворете папката с резултата.
+Ако искате да проследите само проверките, изпълнете `npm.cmd run check` след `npm.cmd ci`. Можете да сравните стъпките с [автоматичния билд в GitHub](../.github/workflows/README.md).
+
+Когато видите **BUILD SUCCESSFUL** след `npm.cmd run build`, отворете папката с резултата.
 
 ```powershell
 explorer.exe .\android\app\build\outputs\apk\release

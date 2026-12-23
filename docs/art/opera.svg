@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="910" viewBox="0 0 800 910" role="img" aria-labelledby="name position">
+  <title id="name">Париж, 1858 г. Белите на ход. Мат в два хода.</title>
+  <desc id="position">Партията в операта след 15...Nxd7. FEN 4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16</desc>
+  <defs>
+    <!-- Един мотив от четири полета се повтаря по цялата дъска. -->
+    <pattern id="tiles" width="160" height="160" patternUnits="userSpaceOnUse">
+      <rect width="160" height="160" fill="#f3e5c7"/>
+      <path d="M80 0h80v80H80zM0 80h80v80H0z" fill="#7fa093"/>
+    </pattern>
+    <path id="star" d="M0-15Q1-2 12 0Q1 2 0 15Q-1 2-12 0Q-1-2 0-15" fill="#efcb86"/>
+    <g id="sprig" fill="none" stroke="#d2af70" stroke-width="2" stroke-linecap="round">
+      <path d="M0 0Q55 0 89 32M15 1l14 9M24 3l14-6M35 6l12 12M43 8l19-4M54 12l9 15M64 16l18-1M73 21l8 14"/>
+      <circle cx="92" cy="12" r="5" fill="#ad4334"/><circle cx="103" cy="22" r="5" fill="#ad4334"/>
+    </g>
+    <!-- Фигурите споделят контур и основа. Цветът идва от съответното поле по-долу. -->
+    <path id="base" d="M19 58Q16 59 14 67H66Q64 59 61 58Z"/>
+    <g id="p">
+      <path d="M21 64Q21 55 29 51Q36 39 33 34A12 12 0 1 1 47 34Q44 39 51 51Q59 55 59 64Z"/>
+      <path d="M19 67L21 60H59L61 67Z"/>
+    </g>
+    <g id="r">
+      <path d="M17 14H27V22H35V14H45V22H53V14H63V29L54 36V52L61 58H19L26 52V36L17 29Z"/>
+      <path d="M26 36H54M26 52H54" fill="none"/>
+      <use xlink:href="#base"/>
+    </g>
+    <g id="n">
+      <path d="M20 58C21 47 33 45 37 32L19 43L12 36L24 18L30 17L29 8L39 14L43 8Q62 14 63 58Z"/>
+      <path d="M43 17Q55 29 54 51" fill="none" stroke="#e9c483"/>
+      <circle cx="29" cy="25" r="2.6" stroke="none" fill="#f3d9a8"/>
+      <use xlink:href="#base"/>
+    </g>
+    <g id="b">
+      <path d="M21 58L30 48Q15 32 40 14Q65 32 50 48L59 58Z"/>
+      <circle cx="40" cy="12" r="5"/>
+      <path d="M30 48H50" fill="none"/>
+      <path d="M49 24L39 35" fill="none" stroke="#ce9d54" stroke-width="4"/>
+      <use xlink:href="#base"/>
+    </g>
+    <g id="k">
+      <path d="M40 7V22M32 13H48" stroke-width="5"/>
+      <path d="M20 58L24 48C-2 16 26 15 33 29Q40 13 47 29C54 15 82 16 56 48L60 58Z"/>
+      <path d="M24 48Q40 43 56 48M33 29L40 44L47 29" fill="none" stroke="#cc9e54"/>
+      <use xlink:href="#base"/>
+    </g>
+    <g id="q">
+      <path d="M20 58L23 47L12 21L29 35L26 15L37 33L40 10L45 33L54 15L51 35L68 21L57 47L60 58Z"/>
+      <circle cx="12" cy="21" r="4"/><circle cx="26" cy="15" r="4"/><circle cx="40" cy="10" r="4"/>
+      <circle cx="54" cy="15" r="4"/><circle cx="68" cy="21" r="4"/>
+      <path d="M23 47Q40 42 57 47" fill="none"/>
+      <use xlink:href="#base"/>
+    </g>
+  </defs>
+
+  <rect width="800" height="910" fill="#103b30"/>
+  <g stroke="#c8a265" fill="none">
+    <rect x="14" y="14" width="772" height="882" stroke-width="2"/>
+    <rect x="21" y="21" width="758" height="868"/>
+    <rect x="74" y="150" width="652" height="652" stroke-width="2"/>
+    <path d="M176 865H376M424 865H624"/>
+  </g>
+  <use xlink:href="#sprig" transform="translate(49 54)"/>
+  <use xlink:href="#sprig" transform="translate(751 54) scale(-1 1)"/>
+  <use xlink:href="#star" x="400" y="865"/>
+  <g text-anchor="middle" fill="#efd29a" font-family="Georgia, DejaVu Serif, serif">
+    <text x="400" y="68" font-size="24" letter-spacing="5">ПАРИЖ · 1858</text>
+    <text x="400" y="120" font-size="43" fill="#fff5df">Мат в два хода</text>
+  </g>
+  <g font-size="26" font-family="Georgia, DejaVu Serif, serif" fill="#efd29a" text-anchor="middle">
+    <text x="120" y="840">a</text><text x="55" y="208">8</text>
+    <text x="200" y="840">b</text><text x="55" y="288">7</text>
+    <text x="280" y="840">c</text><text x="55" y="368">6</text>
+    <text x="360" y="840">d</text><text x="55" y="448">5</text>
+    <text x="440" y="840">e</text><text x="55" y="528">4</text>
+    <text x="520" y="840">f</text><text x="55" y="608">3</text>
+    <text x="600" y="840">g</text><text x="55" y="688">2</text>
+    <text x="680" y="840">h</text><text x="55" y="768">1</text>
+  </g>
+  <!-- В позицията след 15...Nxd7 всяка фигура носи името на полето си. -->
+  <g transform="translate(80 156)">
+    <rect width="640" height="640" fill="url(#tiles)"/>
+    <g stroke="#132824" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+    <use id="e8" xlink:href="#k" x="320" y="0" fill="#132824"/>
+    <use id="f8" xlink:href="#b" x="400" y="0" fill="#132824"/>
+    <use id="h8" xlink:href="#r" x="560" y="0" fill="#132824"/>
+    <use id="a7" xlink:href="#p" x="0" y="80" fill="#132824"/>
+    <use id="d7" xlink:href="#n" x="240" y="80" fill="#132824"/>
+    <use id="f7" xlink:href="#p" x="400" y="80" fill="#132824"/>
+    <use id="g7" xlink:href="#p" x="480" y="80" fill="#132824"/>
+    <use id="h7" xlink:href="#p" x="560" y="80" fill="#132824"/>
+    <use id="e6" xlink:href="#q" x="320" y="160" fill="#132824"/>
+    <use id="e5" xlink:href="#p" x="320" y="240" fill="#132824"/>
+    <use id="g5" xlink:href="#b" x="480" y="240" fill="#fffbeb"/>
+    <use id="e4" xlink:href="#p" x="320" y="320" fill="#fffbeb"/>
+    <use id="b3" xlink:href="#q" x="80" y="400" fill="#fffbeb"/>
+    <use id="a2" xlink:href="#p" x="0" y="480" fill="#fffbeb"/>
+    <use id="b2" xlink:href="#p" x="80" y="480" fill="#fffbeb"/>
+    <use id="c2" xlink:href="#p" x="160" y="480" fill="#fffbeb"/>
+    <use id="f2" xlink:href="#p" x="400" y="480" fill="#fffbeb"/>
+    <use id="g2" xlink:href="#p" x="480" y="480" fill="#fffbeb"/>
+    <use id="h2" xlink:href="#p" x="560" y="480" fill="#fffbeb"/>
+    <use id="c1" xlink:href="#k" x="160" y="560" fill="#fffbeb"/>
+    <use id="d1" xlink:href="#r" x="240" y="560" fill="#fffbeb"/>
+    </g>
+  </g>
+</svg>
