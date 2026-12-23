@@ -8,16 +8,24 @@
     "android": {
       "package": "com.nnenkov.chessboardtracker",
       "versionCode": 1,
-      "blockedPermissions": ["android.permission.RECORD_AUDIO","android.permission.SYSTEM_ALERT_WINDOW","android.permission.READ_EXTERNAL_STORAGE","android.permission.WRITE_EXTERNAL_STORAGE"]
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
     },
     "ios": { "bundleIdentifier": "com.nnenkov.chessboardtracker" },
     "plugins": [
-      ["expo-camera", {
-        "cameraPermission": "Камерата снима дъската след всеки ход.",
-        "microphonePermission": false,
-        "recordAudioAndroid": false,
-        "barcodeScannerEnabled": false
-      }]
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Камерата снима дъската след всеки ход.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": false
+        }
+      ]
     ]
   }
 }

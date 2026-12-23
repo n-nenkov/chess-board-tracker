@@ -10,8 +10,13 @@ function file(started: number) {
 
 export function savedGames() {
   try {
-    return Paths.document.list().filter(f => /^chess-\d+\.pgn$/.test(f.name))
-      .map(f => Number(f.name.slice(6, -4))).sort((a,b) => b-a);
+    const files = Paths.document.list();
+    const times: number[] = [];
+    for (const file of files) {
+      const match = /^chess-(\d+)\.pgn$/.exec(file.name);
+      if (match) times.push(Number(match[1]));
+    }
+    return times.sort((a, b) => b - a);
   } catch {
     Alert.alert('Архивът не се отваря.');
     return [];
@@ -31,8 +36,9 @@ export function newGame() {
 export function latestGame() {
   const last = savedGames()[0];
   if (!last) return newGame();
-  try { return loadGame(last); }
-  catch {
+  try {
+    return loadGame(last);
+  } catch {
     Alert.alert('Последната партия не се отваря. Файлът е запазен.');
     return newGame();
   }

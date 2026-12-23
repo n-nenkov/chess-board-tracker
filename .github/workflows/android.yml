@@ -1,5 +1,6 @@
 name: Android APK
 on:
+  # За обикновен commit пусни проверката ръчно от Actions → Android APK.
   workflow_dispatch:
   push:
     tags: ['v*']
