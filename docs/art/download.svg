@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="52" viewBox="0 0 270 52" role="img" aria-labelledby="label">
+  <title id="label">Изтегли за Android</title>
+  <rect x="1" y="1" width="268" height="50" rx="12" fill="#103b30" stroke="#cda76b" stroke-width="1.5"/>
+  <path d="M32 15v15m-6-6 6 6 6-6M22 30v5h20v-5" fill="none" stroke="#f4ce90" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="146" y="32" fill="#fff7e6" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold">Изтегли за Android</text>
+  <path fill="#f4ce90" d="M244 19q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7"/>
+</svg>
